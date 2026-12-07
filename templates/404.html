@@ -1,0 +1,8 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Page introuvable, AACKG{% endblock %}
+{% block contenu %}
+<h1>Page introuvable (404)</h1>
+<p>Cette adresse ne correspond à aucune page.</p>
+<p><a href="{% url 'graphe:entites' %}">Chercher une entité</a> ·
+    <a href="{% url 'graphe:accueil' %}">Retour à l'accueil</a></p>
+{% endblock %}

@@ -1,0 +1,27 @@
+<nav aria-label="Menu principal">
+    <a href="{% url 'graphe:accueil' %}">Accueil</a>
+    <a href="{% url 'graphe:entites' %}">Entités</a>
+    <a href="{% url 'graphe:faits' %}">Faits</a>
+    <a href="{% url 'graphe:versions' %}">Versions</a>
+    <a href="{% url 'graphe:statistiques' %}">Statistiques</a>
+    <a href="{% url 'graphe:orm' %}">Fiche ORM</a>
+    <a href="{% url 'graphe:http' %}">HTTP</a>
+    <a href="{% url 'graphe:projet' %}">Le projet</a>
+    {% if user.is_authenticated %}
+    <a href="{% url 'graphe:regles' %}">Règles</a>
+    <a href="{% url 'experiences:liste' %}">Expériences</a>
+    <a href="{% url 'experiences:tableau' %}">Résultats</a>
+    <a href="{% url 'experiences:conclusions' %}">Conclusions</a>
+    {% endif %}
+    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+    {% if user.is_authenticated %}
+    <a href="{% url 'password_change' %}" class="connecte">{{ user.username }}</a>
+    <!-- déconnexion en POST (séance 9) : jamais par un simple lien -->
+    <form method="post" action="{% url 'logout' %}" class="en-ligne">
+        {% csrf_token %}
+        <button class="lien">Déconnexion</button>
+    </form>
+    {% else %}
+    <a href="{% url 'login' %}">Connexion</a>
+    {% endif %}
+</nav>

@@ -1,0 +1,12 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Rapport {{ version.code }}, AACKG{% endblock %}
+{% block contenu %}
+<h1>Rapport de validation : version {{ version.code }}</h1>
+<p><strong>{{ violations|length }}</strong> violation(s).</p>
+<ul>
+    {% for objet, motif in violations %}
+    <li>{{ objet }} : {{ motif }}</li>
+    {% endfor %}
+</ul>
+<p><a href="{% url 'graphe:regles' %}">← Retour aux règles</a></p>
+{% endblock %}

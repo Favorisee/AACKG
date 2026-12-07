@@ -1,0 +1,9 @@
+[Unit]
+Description=GraphÉco : exécution des expériences en attente
+
+[Service]
+Type=oneshot
+User=grapheco
+WorkingDirectory=/srv/grapheco/app
+EnvironmentFile=/srv/grapheco/.env
+ExecStart=/srv/grapheco/.venv/bin/python manage.py executer_experiences --max 200

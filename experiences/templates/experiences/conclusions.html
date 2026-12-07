@@ -1,0 +1,17 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Conclusions, AACKG{% endblock %}
+{% block contenu %}
+<h1>Conclusions de l'étude</h1>
+{% if not c %}
+<p>Aucun résultat : lancer la campagne d'abord.</p>
+{% else %}
+<ol>
+    <li><strong>H1.</strong> {{ c.h1 }}</li>
+    <li><strong>H2.</strong> {{ c.h2 }}</li>
+    <li><strong>H3.</strong> {{ c.h3 }}</li>
+    <li><strong>Limites.</strong> Un seul graphe, une seule relation cible (« située dans »), un générateur de candidats simple.</li>
+    <li>Seulement 10 graines : pas de généralisation hâtive, et à 25 % l'intervalle de confiance et le test appariés ne disent pas la même chose (écart petit, peu de graines, correction de Holm).</li>
+</ol>
+<p><a href="{% url 'experiences:tableau' %}">← Tableau de bord</a></p>
+{% endif %}
+{% endblock %}

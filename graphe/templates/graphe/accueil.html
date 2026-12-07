@@ -1,0 +1,65 @@
+{% extends "graphe/base.html" %}
+{% load static %}
+{% block titre %}Accueil, AACKG{% endblock %}
+{% block contenu %}
+<h1>Graphe de connaissances AACKG</h1>
+
+{% if not version %}
+<p>La base est vide. Lancer : <code>python manage.py installer_demo</code></p>
+{% else %}
+<p>Version <strong>{{ version.code }}</strong>
+    {% if version.gelee %}(gelée){% endif %}
+    — empreinte <code>{{ version.empreinte|slice:":12" }}</code>.
+    <a href="{% url 'graphe:export_turtle' %}?v={{ version.code }}">Exporter en Turtle</a></p>
+
+<section class="cartes">
+    <article><strong>{{ nb_faits }}</strong> faits</article>
+    <article><strong>{{ nb_entites }}</strong> entités</article>
+    <article><strong>{{ nb_types }}</strong> types d'entités</article>
+    <article><strong>{{ nb_relations }}</strong> relations</article>
+</section>
+
+<!-- ============ 1. STATISTIQUE AU CHOIX ============ -->
+<section id="stats">
+    <h2>Statistiques de la base</h2>
+    <form id="form-stat" method="get" action="{% url 'graphe:accueil' %}#stats" class="recherche"
+          data-fragment="{% url 'graphe:stat_fragment' %}">
+        <input type="hidden" name="v" value="{{ version.code }}">
+        <label for="choix">Choisir une statistique</label>
+        <select id="choix" name="stat">
+            {% for code, libelle in choix_stats %}
+            <option value="{{ code }}" {% if code == stat_code %}selected{% endif %}>{{ libelle }}</option>
+            {% endfor %}
+        </select>
+        <button class="bouton">Afficher</button>
+    </form>
+
+    <div id="stat-zone">
+        {% include "graphe/_stat.html" %}
+    </div>
+</section>
+
+<!-- ============ 2. GRAPHE COMPLET ============ -->
+<section id="graphe-section">
+    <h2>Graphe de toute la base ({{ graphe.noeuds|length }} entités, {{ graphe.aretes|length }} faits)</h2>
+    <p>Glisser pour déplacer, molette pour zoomer, cliquer sur un sommet pour ouvrir sa fiche.
+        La taille d'un sommet dépend de son degré ; un contour en pointillés marque une entité construite
+        pour le cours.</p>
+    <div class="outils-graphe">
+        <label for="cherche">Repérer une entité</label>
+        <input id="cherche" type="search" placeholder="ex. Bafoussam">
+        <span id="legende"></span>
+    </div>
+    <div class="outils-graphe">
+        <button type="button" class="bouton" id="graphe-png">Exporter le graphe en PNG (haute définition)</button>
+    </div>
+    <div id="graphe" role="img" aria-label="Graphe des entités et de leurs relations"></div>
+</section>
+
+{{ graphe|json_script:"donnees-graphe" }}
+<script src="{% static 'graphe/vis-network.min.js' %}"></script>
+<script src="{% static 'graphe/charts.js' %}"></script>
+<script src="{% static 'graphe/stats.js' %}"></script>
+<script src="{% static 'graphe/graphe.js' %}"></script>
+{% endif %}
+{% endblock %}

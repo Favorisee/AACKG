@@ -1,0 +1,64 @@
+{# Fragment d'une statistique : inclus dans l'accueil ET renvoyé seul par /stats/fragment/ #}
+<h3>{{ stat.titre }}</h3>
+
+<div class="outils-stat">
+    <label for="type-graphique">Type de graphique</label>
+    <select id="type-graphique">
+        {% for code, libelle in stat.types_graphiques %}
+        <option value="{{ code }}" {% if code == stat.type_defaut %}selected{% endif %}>{{ libelle }}</option>
+        {% endfor %}
+    </select>
+    <button type="button" class="bouton" id="export-png">Exporter en PNG</button>
+    <button type="button" class="bouton secondaire" id="export-svg">Exporter en SVG</button>
+    <a class="bouton secondaire" href="{% url 'graphe:export_stat_csv' stat.code %}?v={{ version.code }}">Tableau en CSV</a>
+</div>
+
+<div id="zone-graphique" class="zone-graphique"><noscript>Le graphique demande JavaScript ; le tableau ci-dessous reste disponible.</noscript></div>
+{{ stat.chart|json_script:"donnees-stat" }}
+
+<div class="defile">
+    <table>
+        {% if stat.kind == "croise" %}
+        <tr>
+            <th>{{ stat.colonne }}</th>
+            {% for s in stat.series %}<th>{{ s }}</th>{% endfor %}
+            <th>Total</th><th>Part (%)</th>
+        </tr>
+        {% for l in stat.lignes %}
+        <tr>
+            <td>{{ l.modalite }}</td>
+            {% for x in l.valeurs %}<td class="nombre">{{ x }}</td>{% endfor %}
+            <td class="nombre"><strong>{{ l.total }}</strong></td>
+            <td class="nombre">{{ l.pct|floatformat:1 }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="total">
+            <td>Total</td>
+            {% for x in stat.totaux_series %}<td class="nombre">{{ x }}</td>{% endfor %}
+            <td class="nombre">{{ stat.total }}</td><td class="nombre">100,0</td>
+        </tr>
+        {% else %}
+        <tr>
+            <th>{{ stat.colonne }}</th><th>Effectif</th><th>Fréquence (%)</th>
+            <th>Fréq. cumulée (%)</th><th>Répartition</th>
+        </tr>
+        {% for l in stat.lignes %}
+        <tr>
+            <td>{{ l.modalite }}</td>
+            <td class="nombre">{{ l.n }}</td>
+            <td class="nombre">{{ l.pct|floatformat:1 }}</td>
+            <td class="nombre">{{ l.cumul|floatformat:1 }}</td>
+            <td class="cellule-barre"><span class="barre" style="width: {{ l.rel }}%"></span></td>
+        </tr>
+        {% endfor %}
+        <tr class="total">
+            <td>Total</td><td class="nombre">{{ stat.total }}</td><td class="nombre">100,0</td><td></td><td></td>
+        </tr>
+        {% endif %}
+    </table>
+</div>
+<details>
+    <summary>Voir la requête ORM de cette statistique</summary>
+    <p>{{ stat.question }}</p>
+    <pre>{{ stat.source_orm }}</pre>
+</details>

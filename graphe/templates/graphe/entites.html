@@ -1,0 +1,47 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Entités, AACKG{% endblock %}
+{% block contenu %}
+<h1>Entités du graphe</h1>
+
+<!-- recherche en GET : l'adresse reste partageable (?q=mbou&type=ville) -->
+<form method="get" class="recherche">
+    <label for="q">Nom</label>
+    <input id="q" type="search" name="q" value="{{ q }}" placeholder="Nom de l'entité">
+    <label for="type">Type</label>
+    <select id="type" name="type">
+        <option value="">Tous les types</option>
+        {% for t in types %}
+        <option value="{{ t.code }}" {% if t.code == type_code %}selected{% endif %}>{{ t.libelle }}</option>
+        {% endfor %}
+    </select>
+    <button class="bouton">Chercher</button>
+</form>
+
+<p>{% if page.paginator.count %}{{ page.start_index }} à {{ page.end_index }} sur {{ page.paginator.count }}
+    entité(s){% endif %}</p>
+
+<div class="defile">
+    <table>
+        <tr><th>Nom</th><th>Type</th></tr>
+        {% for e in page %}
+        <tr>
+            <td><a href="{% url 'graphe:entite' e.pk %}">{{ e.nom }}</a></td>
+            <td>{{ e.type }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">Aucune entité.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- la pagination conserve la recherche et le filtre (urlencode) -->
+<p class="pages">
+    {% if page.has_previous %}
+    <a href="?q={{ q|urlencode }}&type={{ type_code|urlencode }}&page={{ page.previous_page_number }}">Précédente</a>
+    {% endif %}
+    Page {{ page.number }} sur {{ page.paginator.num_pages }}
+    {% if page.has_next %}
+    <a href="?q={{ q|urlencode }}&type={{ type_code|urlencode }}&page={{ page.next_page_number }}">Suivante</a>
+    {% endif %}
+</p>
+{% endblock %}

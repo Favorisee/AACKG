@@ -1,0 +1,53 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Expériences, AACKG{% endblock %}
+{% block contenu %}
+<h1>Campagne d'expériences</h1>
+<p>{{ total }} exécution(s) :
+    {% for libelle, n in statuts %}{{ libelle }} : <strong>{{ n }}</strong>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+
+{% if perms.experiences.add_experience %}
+<form method="post" action="{% url 'experiences:campagne_lancer' %}">
+    {% csrf_token %}
+    <button class="bouton">Créer et lancer la campagne de 120 exécutions</button>
+</form>
+{% endif %}
+
+<p>
+    <a href="{% url 'experiences:tableau' %}">Tableau de bord</a> ·
+    <a href="{% url 'experiences:conclusions' %}">Conclusions</a>
+    {% if perms.experiences.exporter_resultats %}
+    · <a href="{% url 'experiences:export_csv' %}">Exporter en CSV</a>
+    · <a href="{% url 'experiences:api_resume' %}">JSON</a>
+    {% endif %}
+</p>
+
+{% if perms.experiences.add_experience %}<p><a class="bouton secondaire" href="{% url 'experiences:creer' %}">Nouvelle expérience</a></p>{% endif %}
+
+<h2>Exécutions</h2>
+<form method="get" class="recherche">
+    <label for="statut">Statut</label>
+    <select id="statut" name="statut"><option value="">Tous</option>
+        {% for c, l in choix_statut %}<option value="{{ c }}" {% if c == f.statut %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <label for="strategie">Stratégie</label>
+    <select id="strategie" name="strategie"><option value="">Toutes</option>
+        {% for c, l in choix_strategie %}<option value="{{ c }}" {% if c == f.strategie %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <label for="taux">Rareté (%)</label>
+    <input id="taux" name="taux" value="{{ f.taux }}" size="3">
+    <button class="bouton">Filtrer</button>
+</form>
+<p>{% if page.paginator.count %}{{ page.start_index }} à {{ page.end_index }} sur {{ page.paginator.count }}{% else %}Aucune exécution.{% endif %}</p>
+<div class="defile"><table>
+    <tr><th>Code</th><th>Stratégie</th><th>Rareté</th><th>Graine</th><th>Statut</th><th>Hits@10</th><th>MRR</th></tr>
+    {% for ex in page %}
+    <tr><td><a href="{% url 'experiences:detail' ex.pk %}">{{ ex.experience.code }}</a></td><td>{{ ex.experience.get_strategie_display }}</td>
+        <td>{{ ex.experience.taux_rarete }} %</td><td>{{ ex.experience.graine }}</td>
+        <td>{{ ex.get_statut_display }}</td>
+        <td class="nombre">{{ ex.hits10|floatformat:3 }}</td><td class="nombre">{{ ex.mrr|floatformat:3 }}</td></tr>
+    {% endfor %}
+</table></div>
+<p class="pages">
+    {% if page.has_previous %}<a href="?statut={{ f.statut|urlencode }}&strategie={{ f.strategie|urlencode }}&taux={{ f.taux|urlencode }}&page={{ page.previous_page_number }}">Précédente</a>{% endif %}
+    Page {{ page.number }} sur {{ page.paginator.num_pages }}
+    {% if page.has_next %}<a href="?statut={{ f.statut|urlencode }}&strategie={{ f.strategie|urlencode }}&taux={{ f.taux|urlencode }}&page={{ page.next_page_number }}">Suivante</a>{% endif %}
+</p>
+{% endblock %}

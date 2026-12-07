@@ -1,0 +1,14 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Versions, AACKG{% endblock %}
+{% block contenu %}
+<h1>Versions du graphe</h1>
+<p>Une version gelée ne peut plus être modifiée : son empreinte SHA-256 prouve que les données sont intactes.</p>
+<div class="defile"><table>
+    <tr><th>Code</th><th>État</th><th>Faits</th><th>Empreinte</th><th>Détail</th></tr>
+    {% for v in versions %}
+    <tr><td>{{ v.code }}</td><td>{% if v.gelee %}gelée{% else %}ouverte{% endif %}</td>
+        <td class="nombre">{{ v.nb_faits }}</td><td><code>{{ v.empreinte|slice:":12" }}</code></td>
+        <td><a href="{% url 'graphe:version' v.code %}">Voir</a></td></tr>
+    {% empty %}<tr><td colspan="5">Aucune version.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

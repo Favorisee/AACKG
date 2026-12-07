@@ -1,0 +1,11 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Supprimer une règle, AACKG{% endblock %}
+{% block contenu %}
+<h1>Supprimer la règle ?</h1>
+<p>Règle : <strong>{{ regle }}</strong>. Cette action est définitive.</p>
+<form method="post">
+    {% csrf_token %}
+    <button class="bouton danger">Oui, supprimer</button>
+    <a class="bouton secondaire" href="{% url 'graphe:regles' %}">Annuler</a>
+</form>
+{% endblock %}

@@ -1,0 +1,7 @@
+[Unit]
+Description=Sauvegarde PostgreSQL de GraphÉco
+
+[Service]
+Type=oneshot
+User=grapheco
+ExecStart=/srv/grapheco/sauvegarder.sh

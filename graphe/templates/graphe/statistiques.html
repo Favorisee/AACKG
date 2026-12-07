@@ -1,0 +1,30 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Statistiques, AACKG{% endblock %}
+{% block contenu %}
+<h1>Statistiques du graphe</h1>
+{% if not version %}
+<p>Aucune version importée.</p>
+{% else %}
+<form method="get" class="recherche">
+    <label for="v">Version</label>
+    <select id="v" name="v">
+        {% for x in versions %}<option value="{{ x.code }}" {% if x == version %}selected{% endif %}>{{ x.code }}</option>{% endfor %}
+    </select>
+    <button class="bouton">Afficher</button>
+</form>
+<p>Version <strong>{{ version.code }}</strong> : {{ nb_faits }} faits. Empreinte SHA-256 :
+    <code>{{ version.empreinte|slice:":12" }}</code> ({{ version.empreinte }})</p>
+
+<h2>Faits par relation</h2>
+<div class="defile"><table>
+    <tr><th>Relation</th><th>Faits</th></tr>
+    {% for r in par_relation %}<tr><td>{{ r.relation__libelle|default:r.relation__code }}</td><td class="nombre">{{ r.n }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>Dix entités de plus fort degré</h2>
+<div class="defile"><table>
+    <tr><th>Entité</th><th>Degré</th></tr>
+    {% for e in degres %}<tr><td><a href="{% url 'graphe:entite' e.pk %}">{{ e.nom }}</a></td><td class="nombre">{{ e.degre }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

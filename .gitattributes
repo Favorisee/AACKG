@@ -1,0 +1,34 @@
+# ==========================================================================
+#  .gitattributes — Normalisation des fins de ligne
+#
+#  Ce fichier garantit que tous les fichiers texte du dépôt utilisent des
+#  fins de ligne LF (le standard Linux). C'est important : le projet est
+#  destiné à tourner sous Linux / Docker, où un fichier en CRLF peut poser
+#  problème (un script .sh en CRLF ne s'exécute pas sous Linux).
+#
+#  Effet : Git stocke et restitue les fichiers texte en LF, y compris sous
+#  Windows. Cela fait aussi disparaître les avertissements « LF will be
+#  replaced by CRLF ».
+# ==========================================================================
+
+# Tous les fichiers texte : détection automatique + fin de ligne LF
+* text=auto eol=lf
+
+# Les scripts shell DOIVENT rester en LF (sinon ils cassent sous Linux)
+*.sh   text eol=lf
+
+# Fichiers binaires : aucune conversion de fin de ligne
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.webp    binary
+*.gif     binary
+*.ico     binary
+*.pdf     binary
+*.sqlite3 binary
+*.xlsx    binary
+*.pptx    binary
+*.docx    binary
+*.zip     binary
+
+*.mo binary

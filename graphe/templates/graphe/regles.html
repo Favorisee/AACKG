@@ -1,0 +1,26 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Règles, AACKG{% endblock %}
+{% block contenu %}
+<h1>Règles de contrôle</h1>
+{# le bouton est masqué sans droit, ET la vue répond 403 si on tape l'adresse #}
+{% if perms.graphe.add_regle %}
+<p><a class="bouton" href="{% url 'graphe:regle_creer' %}">Nouvelle règle</a></p>
+{% endif %}
+<p><a href="{% url 'graphe:export_shacl' %}">Exporter les règles en SHACL (Turtle)</a></p>
+<div class="defile"><table>
+    <tr><th>Relation</th><th>Type du sujet</th><th>Type de l'objet</th><th>Max. d'objets</th><th>Active</th><th>Actions</th></tr>
+    {% for r in regles %}
+    <tr><td>{{ r.relation }}</td><td>{{ r.type_sujet }}</td><td>{{ r.type_objet }}</td>
+        <td>{{ r.max_objets|default:"illimité" }}</td><td>{{ r.active|yesno:"oui,non" }}</td>
+        <td>{% if perms.graphe.change_regle %}<a href="{% url 'graphe:regle_modifier' r.pk %}">Modifier</a>{% endif %}
+            {% if perms.graphe.delete_regle %} · <a href="{% url 'graphe:regle_supprimer' r.pk %}">Supprimer</a>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="6">Aucune règle.</td></tr>{% endfor %}
+</table></div>
+
+<h2>Rapports de validation</h2>
+<ul>
+    {% for v in versions %}
+    <li><a href="{% url 'graphe:rapport' v.code %}">Version {{ v.code }}</a>{% if v.gelee %} (gelée){% endif %}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

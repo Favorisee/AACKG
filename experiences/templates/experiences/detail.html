@@ -1,0 +1,23 @@
+{% extends "graphe/base.html" %}
+{% block titre %}{{ ex.experience.code }}, AACKG{% endblock %}
+{% block contenu %}
+<h1>{{ ex.experience.code }} : {{ ex.get_statut_display }}</h1>
+<div class="defile"><table>
+    <tr><th>Version</th><td>{{ ex.experience.version.code }}</td></tr>
+    <tr><th>Relation cible</th><td>{{ ex.experience.relation_cible }}</td></tr>
+    <tr><th>Stratégie</th><td>{{ ex.experience.get_strategie_display }}</td></tr>
+    <tr><th>Rareté / graine / k</th><td>{{ ex.experience.taux_rarete }} % / {{ ex.experience.graine }} / {{ ex.experience.nb_candidats }}</td></tr>
+    <tr><th>Hits@1 / Hits@10 / MRR</th><td>{{ ex.hits1|floatformat:3|default:"—" }} / {{ ex.hits10|floatformat:3|default:"—" }} / {{ ex.mrr|floatformat:3|default:"—" }}</td></tr>
+    <tr><th>Hits@10 (cas difficiles)</th><td>{{ ex.hits10_difficile|floatformat:3|default:"—" }}</td></tr>
+    <tr><th>Faux rejets</th><td>{{ ex.faux_rejets|floatformat:3|default:"—" }}</td></tr>
+    <tr><th>Durée</th><td>{{ ex.duree_s|floatformat:3|default:"—" }} s</td></tr>
+    <tr><th>Empreinte du graphe</th><td><code>{{ ex.empreinte_graphe|slice:":12" }}</code></td></tr>
+    <tr><th>Paramètres figés</th><td><code>{{ ex.parametres }}</code></td></tr>
+    {% if ex.message %}<tr><th>Message</th><td>{{ ex.message }}</td></tr>{% endif %}
+</table></div>
+{% if ex.statut == "attente" and perms.experiences.add_experience %}
+<form method="post" action="{% url 'experiences:lancer' ex.pk %}">{% csrf_token %}
+    <button class="bouton">Exécuter maintenant</button></form>
+{% endif %}
+<p><a href="{% url 'experiences:liste' %}">← Retour à la liste</a></p>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <!-- viewport : sans lui, le téléphone affiche la page « dézoomée » (séance 2) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titre %}AACKG{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'graphe/style.css' %}">
+</head>
+
+<body>
+    <header class="entete">
+        <img src="{% static 'graphe/logo_issea.png' %}" alt="Logo de l'ISSEA">
+        <a class="marque" href="{% url 'graphe:accueil' %}">GraphÉco · AACKG</a>
+        {% include "graphe/menu.html" %}
+    </header>
+    <main>
+        {# messages de confirmation (formulaires) #}
+        {% for m in messages %}
+        <p class="message {{ m.tags }}">{{ m }}</p>
+        {% endfor %}
+        {% block contenu %}{% endblock %}
+    </main>
+    <footer>ISSEA, ISE L3 — Programmation Web avec Django</footer>
+</body>
+
+</html>

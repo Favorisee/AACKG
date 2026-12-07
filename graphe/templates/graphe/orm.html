@@ -1,0 +1,13 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Fiche ORM, AACKG{% endblock %}
+{% block contenu %}
+<h1>Fiche de requêtes ORM Django</h1>
+<pre class="rappel">{{ intro }}</pre>
+{% for l in lignes %}
+<article class="requete">
+    <h2>{{ l.question }}</h2>
+    <pre>{{ l.code }}</pre>
+    <p><strong>Résultat :</strong> <code>{{ l.resultat }}</code></p>
+</article>
+{% endfor %}
+{% endblock %}

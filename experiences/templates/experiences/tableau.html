@@ -1,0 +1,86 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Résultats, AACKG{% endblock %}
+{% load static %}
+{% block contenu %}
+<h1>Tableau de bord des résultats</h1>
+
+<h2>Hits@10 moyen par stratégie et taux de rareté</h2>
+{# Graphique SVG sans JavaScript : la vue calcule positions et hauteurs #}
+<svg id="svg-resultats" viewBox="0 0 520 260" role="img" aria-label="Hits@10 par stratégie" class="svg-barres">
+    {% for g in graduations %}
+    <line x1="50" y1="{{ g.y }}" x2="510" y2="{{ g.y }}" stroke="#ddd"/>
+    <text x="44" y="{{ g.y }}" text-anchor="end" font-size="10" dominant-baseline="middle">{{ g.texte }}</text>
+    {% endfor %}
+    <line x1="50" y1="230" x2="510" y2="230" stroke="#999"/>
+    {% for b in barres %}
+    <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.couleur }}">
+        <title>{{ b.titre }}</title>
+    </rect>
+    {% endfor %}
+    {% for e in etiquettes %}
+    <text x="{{ e.x }}" y="248" text-anchor="middle" font-size="11">Rareté {{ e.texte }}</text>
+    {% endfor %}
+</svg>
+<p class="outils-stat">
+    <button type="button" class="bouton" id="exp-png">Exporter en PNG</button>
+    <button type="button" class="bouton secondaire" id="exp-svg">Exporter en SVG</button>
+</p>
+<p class="legende-svg">
+    {% for nom, couleur in legende %}<span><i style="background: {{ couleur }}"></i>{{ nom }}</span>{% endfor %}
+</p>
+
+<h2>Moyennes</h2>
+<div class="defile"><table>
+    <tr><th>Rareté</th><th>Stratégie</th><th>n</th><th>Hits@1</th><th>Hits@10</th><th>MRR</th><th>Faux rejets</th><th>Durée (s)</th></tr>
+    {% for l in lignes %}
+    <tr><td>{{ l.experience__taux_rarete }} %</td><td>{{ l.experience__strategie }}</td><td>{{ l.n }}</td>
+        <td class="nombre">{{ l.h1|floatformat:3 }}</td><td class="nombre">{{ l.h10|floatformat:3 }}</td>
+        <td class="nombre">{{ l.mrr|floatformat:3 }}</td><td class="nombre">{{ l.faux|floatformat:3 }}</td>
+        <td class="nombre">{{ l.duree|floatformat:4 }}</td></tr>
+    {% endfor %}
+</table></div>
+
+<h2>Comparaisons à la référence (Hits@10)</h2>
+<p>Écarts appariés par graine ; IC bootstrap à 95 % ; p de permutation ; p corrigée par Holm (3 comparaisons par taux).</p>
+<div class="defile"><table>
+    <tr><th>Rareté</th><th>Stratégie</th><th>Écart moyen</th><th>IC bootstrap 95 %</th><th>p</th><th>p Holm</th></tr>
+    {% for taux, comparaisons in tests %}{% for l in comparaisons %}
+    <tr><td>{{ taux }} %</td><td>{{ l.strategie }}</td>
+        <td class="nombre">{{ l.ecart|floatformat:3 }}</td>
+        <td class="nombre">[{{ l.ic_bas|floatformat:3 }} ; {{ l.ic_haut|floatformat:3 }}]</td>
+        <td class="nombre">{{ l.p|floatformat:3 }}</td>
+        <td class="nombre">{{ l.p_holm|floatformat:3 }}{% if l.significatif %} *{% endif %}</td></tr>
+    {% endfor %}{% endfor %}
+</table></div>
+<p><small>* significatif au seuil de 5 % après correction de Holm.</small></p>
+<p>
+    {% if perms.experiences.exporter_resultats %}
+    <a class="bouton" href="{% url 'experiences:export_csv' %}">Exporter en CSV</a>
+    <a href="{% url 'experiences:api_resume' %}">Point d'accès JSON</a>
+    {% endif %}
+    <a href="{% url 'experiences:conclusions' %}">Lire les conclusions →</a>
+</p>
+<script src="{% static 'graphe/charts.js' %}"></script>
+<script>
+/* Export du graphique de la page : on lui donne une taille explicite, un fond blanc et les
+   styles en attributs (le CSS de la page n'existe pas dans le fichier exporté). */
+(function () {
+    var svg = document.getElementById("svg-resultats");
+    function pret() {
+        var c = svg.cloneNode(true);
+        c.setAttribute("width", 780); c.setAttribute("height", 390);
+        c.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        var fond = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        fond.setAttribute("width", 520); fond.setAttribute("height", 260); fond.setAttribute("fill", "#fff");
+        c.insertBefore(fond, c.firstChild);
+        c.querySelectorAll("text").forEach(function (t) {
+            if (!t.getAttribute("font-family")) { t.setAttribute("font-family", "Arial, sans-serif"); }
+            if (!t.getAttribute("font-size")) { t.setAttribute("font-size", 10); }
+        });
+        return c;
+    }
+    document.getElementById("exp-png").onclick = function () { GraphEco.exporterPNG(pret(), "aackg_hits10_par_strategie", 2); };
+    document.getElementById("exp-svg").onclick = function () { GraphEco.exporterSVG(pret(), "aackg_hits10_par_strategie"); };
+})();
+</script>
+{% endblock %}

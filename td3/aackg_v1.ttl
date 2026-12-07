@@ -1,0 +1,217 @@
+@prefix aackg: <https://aackg.issea.cm/ressource/> .
+@prefix voc:   <https://aackg.issea.cm/vocabulaire/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+aackg:adamaoua a voc:region ; rdfs:label "Adamaoua"@fr .
+aackg:cameroun a voc:pays ; rdfs:label "Cameroun"@fr .
+aackg:cameroun owl:sameAs <http://www.wikidata.org/entity/Q1009> .
+aackg:adamaoua voc:region_de aackg:cameroun .
+aackg:zone-des-hautes-savanes-guineennes a voc:zone ; rdfs:label "Zone des hautes savanes guinéennes"@fr .
+aackg:adamaoua voc:situee_dans_zone aackg:zone-des-hautes-savanes-guineennes .
+aackg:arachide a voc:culture ; rdfs:label "Arachide"@fr .
+aackg:legumineuses a voc:famille_culture ; rdfs:label "Légumineuses"@fr .
+aackg:arachide voc:appartient_a aackg:legumineuses .
+aackg:chirps a voc:jeu_de_donnees ; rdfs:label "CHIRPS"@fr .
+aackg:climate-hazards-center a voc:institution ; rdfs:label "Climate Hazards Center"@fr .
+aackg:chirps voc:produit_par aackg:climate-hazards-center .
+aackg:afrique-centrale a voc:sous_region ; rdfs:label "Afrique centrale"@fr .
+aackg:cameroun voc:situe_en aackg:afrique-centrale .
+aackg:centre a voc:region ; rdfs:label "Centre"@fr .
+aackg:centre voc:region_de aackg:cameroun .
+aackg:zone-forestiere-a-pluviometrie-bimodale a voc:zone ; rdfs:label "Zone forestière à pluviométrie bimodale"@fr .
+aackg:centre voc:situee_dans_zone aackg:zone-forestiere-a-pluviometrie-bimodale .
+aackg:ensai a voc:institution ; rdfs:label "ENSAI"@fr .
+aackg:ensai voc:implantee_dans aackg:adamaoua .
+aackg:est a voc:region ; rdfs:label "Est"@fr .
+aackg:est voc:region_de aackg:cameroun .
+aackg:est voc:situee_dans_zone aackg:zone-forestiere-a-pluviometrie-bimodale .
+aackg:extreme-nord a voc:region ; rdfs:label "Extrême-Nord"@fr .
+aackg:extreme-nord voc:region_de aackg:cameroun .
+aackg:zone-soudano-sahelienne a voc:zone ; rdfs:label "Zone soudano-sahélienne"@fr .
+aackg:extreme-nord voc:situee_dans_zone aackg:zone-soudano-sahelienne .
+aackg:fao a voc:institution ; rdfs:label "FAO"@fr .
+aackg:agrovoc a voc:vocabulaire ; rdfs:label "AGROVOC"@fr .
+aackg:fao voc:publie aackg:agrovoc .
+aackg:fasa a voc:institution ; rdfs:label "FASA"@fr .
+aackg:ouest a voc:region ; rdfs:label "Ouest"@fr .
+aackg:fasa voc:implantee_dans aackg:ouest .
+aackg:haricot a voc:culture ; rdfs:label "Haricot"@fr .
+aackg:haricot voc:appartient_a aackg:legumineuses .
+aackg:zone-des-hauts-plateaux-de-louest a voc:zone ; rdfs:label "Zone des hauts plateaux de l'Ouest"@fr .
+aackg:haricot voc:cultivee_dans aackg:zone-des-hauts-plateaux-de-louest .
+aackg:ins a voc:institution ; rdfs:label "INS"@fr .
+aackg:ins voc:implantee_dans aackg:centre .
+aackg:irad a voc:institution ; rdfs:label "IRAD"@fr .
+aackg:irad voc:implantee_dans aackg:centre .
+aackg:issea a voc:institution ; rdfs:label "ISSEA"@fr .
+aackg:issea voc:implantee_dans aackg:centre .
+aackg:indice-de-satisfaction-hydrique a voc:indicateur ; rdfs:label "Indice de satisfaction hydrique"@fr .
+aackg:pluie-decadaire a voc:variable ; rdfs:label "Pluie décadaire"@fr .
+aackg:indice-de-satisfaction-hydrique voc:calcule_a_partir_de aackg:pluie-decadaire .
+aackg:evapotranspiration-potentielle a voc:variable ; rdfs:label "Évapotranspiration potentielle"@fr .
+aackg:indice-de-satisfaction-hydrique voc:calcule_a_partir_de aackg:evapotranspiration-potentielle .
+aackg:indice-de-satisfaction-hydrique voc:formule "P / (Kc x ETP)"@fr .
+aackg:littoral a voc:region ; rdfs:label "Littoral"@fr .
+aackg:littoral voc:region_de aackg:cameroun .
+aackg:zone-forestiere-a-pluviometrie-monomodale a voc:zone ; rdfs:label "Zone forestière à pluviométrie monomodale"@fr .
+aackg:littoral voc:situee_dans_zone aackg:zone-forestiere-a-pluviometrie-monomodale .
+aackg:minader a voc:institution ; rdfs:label "MINADER"@fr .
+aackg:minader voc:implantee_dans aackg:centre .
+aackg:manioc a voc:culture ; rdfs:label "Manioc"@fr .
+aackg:racines-et-tubercules a voc:famille_culture ; rdfs:label "Racines et tubercules"@fr .
+aackg:manioc voc:appartient_a aackg:racines-et-tubercules .
+aackg:manioc voc:cultivee_dans aackg:zone-forestiere-a-pluviometrie-bimodale .
+aackg:mais a voc:culture ; rdfs:label "Maïs"@fr .
+aackg:mais owl:sameAs <http://aims.fao.org/aos/agrovoc/c_12332> .
+aackg:stade-initial a voc:stade ; rdfs:label "Stade initial"@fr .
+aackg:mais voc:a_pour_stade aackg:stade-initial .
+aackg:stade-de-developpement a voc:stade ; rdfs:label "Stade de développement"@fr .
+aackg:mais voc:a_pour_stade aackg:stade-de-developpement .
+aackg:stade-de-mi-saison-floraison a voc:stade ; rdfs:label "Stade de mi-saison (floraison)"@fr .
+aackg:mais voc:a_pour_stade aackg:stade-de-mi-saison-floraison .
+aackg:stade-darriere-saison a voc:stade ; rdfs:label "Stade d'arrière-saison"@fr .
+aackg:mais voc:a_pour_stade aackg:stade-darriere-saison .
+aackg:cereales a voc:famille_culture ; rdfs:label "Céréales"@fr .
+aackg:mais voc:appartient_a aackg:cereales .
+aackg:mais voc:cultivee_dans aackg:zone-des-hautes-savanes-guineennes .
+aackg:mais voc:cultivee_dans aackg:zone-des-hauts-plateaux-de-louest .
+aackg:mil a voc:culture ; rdfs:label "Mil"@fr .
+aackg:mil voc:appartient_a aackg:cereales .
+aackg:mil voc:cultivee_dans aackg:zone-soudano-sahelienne .
+aackg:nasa-power a voc:jeu_de_donnees ; rdfs:label "NASA POWER"@fr .
+aackg:nasa a voc:institution ; rdfs:label "NASA"@fr .
+aackg:nasa-power voc:produit_par aackg:nasa .
+aackg:nord a voc:region ; rdfs:label "Nord"@fr .
+aackg:nord voc:region_de aackg:cameroun .
+aackg:nord voc:situee_dans_zone aackg:zone-soudano-sahelienne .
+aackg:nord-ouest a voc:region ; rdfs:label "Nord-Ouest"@fr .
+aackg:nord-ouest voc:region_de aackg:cameroun .
+aackg:nord-ouest voc:situee_dans_zone aackg:zone-des-hauts-plateaux-de-louest .
+aackg:ouest voc:region_de aackg:cameroun .
+aackg:ouest voc:situee_dans_zone aackg:zone-des-hauts-plateaux-de-louest .
+aackg:pluie-decadaire voc:source_recommandee aackg:chirps .
+aackg:site-mais-bafoussam a voc:site ; rdfs:label "Site maïs Bafoussam"@fr .
+aackg:site-mais-bafoussam voc:culture_suivie aackg:mais .
+aackg:site-mais-bafoussam voc:situe_dans aackg:ouest .
+aackg:site-mais-dschang a voc:site ; rdfs:label "Site maïs Dschang"@fr .
+aackg:site-mais-bafoussam voc:voisin_de aackg:site-mais-dschang .
+aackg:site-mais-bamenda a voc:site ; rdfs:label "Site maïs Bamenda"@fr .
+aackg:site-mais-bafoussam voc:voisin_de aackg:site-mais-bamenda .
+aackg:site-mais-bamenda voc:culture_suivie aackg:mais .
+aackg:site-mais-bamenda voc:situe_dans aackg:nord-ouest .
+aackg:site-mais-ndop a voc:site ; rdfs:label "Site maïs Ndop"@fr .
+aackg:site-mais-bamenda voc:voisin_de aackg:site-mais-ndop .
+aackg:site-mais-batouri a voc:site ; rdfs:label "Site maïs Batouri"@fr .
+aackg:site-mais-batouri voc:culture_suivie aackg:mais .
+aackg:site-mais-batouri voc:situe_dans aackg:est .
+aackg:site-mais-bertoua a voc:site ; rdfs:label "Site maïs Bertoua"@fr .
+aackg:site-mais-bertoua voc:culture_suivie aackg:mais .
+aackg:site-mais-bertoua voc:situe_dans aackg:est .
+aackg:site-mais-bertoua voc:voisin_de aackg:site-mais-batouri .
+aackg:site-mais-nkolbisson a voc:site ; rdfs:label "Site maïs Nkolbisson"@fr .
+aackg:site-mais-bertoua voc:voisin_de aackg:site-mais-nkolbisson .
+aackg:site-mais-buea a voc:site ; rdfs:label "Site maïs Buea"@fr .
+aackg:site-mais-buea voc:culture_suivie aackg:mais .
+aackg:sud-ouest a voc:region ; rdfs:label "Sud-Ouest"@fr .
+aackg:site-mais-buea voc:situe_dans aackg:sud-ouest .
+aackg:site-mais-dschang voc:culture_suivie aackg:mais .
+aackg:site-mais-dschang voc:situe_dans aackg:ouest .
+aackg:site-mais-ebolowa a voc:site ; rdfs:label "Site maïs Ebolowa"@fr .
+aackg:site-mais-ebolowa voc:culture_suivie aackg:mais .
+aackg:sud a voc:region ; rdfs:label "Sud"@fr .
+aackg:site-mais-ebolowa voc:situe_dans aackg:sud .
+aackg:site-mais-sangmelima a voc:site ; rdfs:label "Site maïs Sangmélima"@fr .
+aackg:site-mais-ebolowa voc:voisin_de aackg:site-mais-sangmelima .
+aackg:site-mais-garoua a voc:site ; rdfs:label "Site maïs Garoua"@fr .
+aackg:site-mais-garoua voc:culture_suivie aackg:mais .
+aackg:site-mais-garoua voc:situe_dans aackg:nord .
+aackg:site-mais-guider a voc:site ; rdfs:label "Site maïs Guider"@fr .
+aackg:site-mais-garoua voc:voisin_de aackg:site-mais-guider .
+aackg:site-mais-kaele a voc:site ; rdfs:label "Site maïs Kaélé"@fr .
+aackg:site-mais-garoua voc:voisin_de aackg:site-mais-kaele .
+aackg:site-mais-guider voc:culture_suivie aackg:mais .
+aackg:site-mais-guider voc:situe_dans aackg:nord .
+aackg:site-mais-kaele voc:culture_suivie aackg:mais .
+aackg:site-mais-kaele voc:situe_dans aackg:extreme-nord .
+aackg:site-mais-kumba a voc:site ; rdfs:label "Site maïs Kumba"@fr .
+aackg:site-mais-kumba voc:culture_suivie aackg:mais .
+aackg:site-mais-kumba voc:situe_dans aackg:sud-ouest .
+aackg:site-mais-kumba voc:voisin_de aackg:site-mais-buea .
+aackg:site-mais-loum a voc:site ; rdfs:label "Site maïs Loum"@fr .
+aackg:site-mais-kumba voc:voisin_de aackg:site-mais-loum .
+aackg:site-mais-loum voc:culture_suivie aackg:mais .
+aackg:site-mais-loum voc:situe_dans aackg:littoral .
+aackg:site-mais-nkongsamba a voc:site ; rdfs:label "Site maïs Nkongsamba"@fr .
+aackg:site-mais-loum voc:voisin_de aackg:site-mais-nkongsamba .
+aackg:site-mais-maroua a voc:site ; rdfs:label "Site maïs Maroua"@fr .
+aackg:site-mais-maroua voc:culture_suivie aackg:mais .
+aackg:site-mais-maroua voc:situe_dans aackg:extreme-nord .
+aackg:site-mais-maroua voc:voisin_de aackg:site-mais-kaele .
+aackg:site-mais-mbalmayo a voc:site ; rdfs:label "Site maïs Mbalmayo"@fr .
+aackg:site-mais-mbalmayo voc:culture_suivie aackg:mais .
+aackg:site-mais-mbalmayo voc:situe_dans aackg:centre .
+aackg:site-mais-mbalmayo voc:voisin_de aackg:site-mais-ebolowa .
+aackg:site-mais-meiganga a voc:site ; rdfs:label "Site maïs Meiganga"@fr .
+aackg:site-mais-meiganga voc:culture_suivie aackg:mais .
+aackg:site-mais-meiganga voc:situe_dans aackg:adamaoua .
+aackg:site-mais-meiganga voc:voisin_de aackg:site-mais-bertoua .
+aackg:site-mais-ndop voc:culture_suivie aackg:mais .
+aackg:site-mais-ndop voc:situe_dans aackg:nord-ouest .
+aackg:site-mais-ngaoundere a voc:site ; rdfs:label "Site maïs Ngaoundéré"@fr .
+aackg:site-mais-ngaoundere voc:culture_suivie aackg:mais .
+aackg:site-mais-ngaoundere voc:situe_dans aackg:adamaoua .
+aackg:site-mais-ngaoundere voc:voisin_de aackg:site-mais-meiganga .
+aackg:site-mais-ngaoundere voc:voisin_de aackg:site-mais-garoua .
+aackg:site-mais-nkolbisson voc:culture_suivie aackg:mais .
+aackg:site-mais-nkolbisson voc:situe_dans aackg:centre .
+aackg:site-mais-nkolbisson voc:voisin_de aackg:site-mais-mbalmayo .
+aackg:site-mais-nkongsamba voc:culture_suivie aackg:mais .
+aackg:site-mais-nkongsamba voc:situe_dans aackg:littoral .
+aackg:site-mais-nkongsamba voc:voisin_de aackg:site-mais-dschang .
+aackg:site-mais-sangmelima voc:culture_suivie aackg:mais .
+aackg:site-mais-sangmelima voc:situe_dans aackg:sud .
+aackg:sorgho a voc:culture ; rdfs:label "Sorgho"@fr .
+aackg:sorgho voc:appartient_a aackg:cereales .
+aackg:sorgho voc:cultivee_dans aackg:zone-soudano-sahelienne .
+aackg:stade-darriere-saison voc:coefficient_cultural "0.9"^^xsd:decimal .
+aackg:stade-darriere-saison voc:duree_decades "3"^^xsd:decimal .
+aackg:stade-darriere-saison voc:ordre "4"^^xsd:decimal .
+aackg:stade-darriere-saison voc:seuil_satisfaction_hydrique "0.4"^^xsd:decimal .
+aackg:stade-de-developpement voc:coefficient_cultural "0.75"^^xsd:decimal .
+aackg:stade-de-developpement voc:duree_decades "4"^^xsd:decimal .
+aackg:stade-de-developpement voc:ordre "2"^^xsd:decimal .
+aackg:stade-de-developpement voc:seuil_satisfaction_hydrique "0.6"^^xsd:decimal .
+aackg:stade-de-mi-saison-floraison voc:coefficient_cultural "1.2"^^xsd:decimal .
+aackg:stade-de-mi-saison-floraison voc:duree_decades "4"^^xsd:decimal .
+aackg:stade-de-mi-saison-floraison voc:ordre "3"^^xsd:decimal .
+aackg:stade-de-mi-saison-floraison voc:sensibilite_au_stress "forte"@fr .
+aackg:stade-de-mi-saison-floraison voc:seuil_satisfaction_hydrique "0.8"^^xsd:decimal .
+aackg:stade-initial voc:coefficient_cultural "0.3"^^xsd:decimal .
+aackg:stade-initial voc:duree_decades "2"^^xsd:decimal .
+aackg:stade-initial voc:ordre "1"^^xsd:decimal .
+aackg:stade-initial voc:seuil_satisfaction_hydrique "0.5"^^xsd:decimal .
+aackg:stress-hydrique-du-mais a voc:phenomene ; rdfs:label "Stress hydrique du maïs"@fr .
+aackg:stress-hydrique-du-mais voc:affecte aackg:mais .
+aackg:stress-hydrique-du-mais voc:mesure_par aackg:indice-de-satisfaction-hydrique .
+aackg:sud voc:region_de aackg:cameroun .
+aackg:sud voc:situee_dans_zone aackg:zone-forestiere-a-pluviometrie-bimodale .
+aackg:sud-ouest voc:region_de aackg:cameroun .
+aackg:sud-ouest voc:situee_dans_zone aackg:zone-forestiere-a-pluviometrie-monomodale .
+aackg:zone-des-hautes-savanes-guineennes voc:mois_de_semis_mais "mai"@fr .
+aackg:zone-des-hautes-savanes-guineennes voc:regime_pluviometrique "unimodal"@fr .
+aackg:zone-des-hautes-savanes-guineennes voc:zone_de aackg:cameroun .
+aackg:zone-des-hauts-plateaux-de-louest voc:mois_de_semis_mais "mars"@fr .
+aackg:zone-des-hauts-plateaux-de-louest voc:regime_pluviometrique "unimodal"@fr .
+aackg:zone-des-hauts-plateaux-de-louest voc:zone_de aackg:cameroun .
+aackg:zone-forestiere-a-pluviometrie-bimodale voc:mois_de_semis_mais "mars"@fr .
+aackg:zone-forestiere-a-pluviometrie-bimodale voc:regime_pluviometrique "bimodal"@fr .
+aackg:zone-forestiere-a-pluviometrie-bimodale voc:zone_de aackg:cameroun .
+aackg:zone-forestiere-a-pluviometrie-monomodale voc:mois_de_semis_mais "mars"@fr .
+aackg:zone-forestiere-a-pluviometrie-monomodale voc:regime_pluviometrique "unimodal"@fr .
+aackg:zone-forestiere-a-pluviometrie-monomodale voc:zone_de aackg:cameroun .
+aackg:zone-soudano-sahelienne voc:mois_de_semis_mais "juin"@fr .
+aackg:zone-soudano-sahelienne voc:regime_pluviometrique "unimodal"@fr .
+aackg:zone-soudano-sahelienne voc:zone_de aackg:cameroun .
+aackg:evapotranspiration-potentielle voc:source_recommandee aackg:nasa-power .

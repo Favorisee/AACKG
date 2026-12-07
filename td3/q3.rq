@@ -1,0 +1,13 @@
+PREFIX voc:   <https://aackg.issea.cm/vocabulaire/>
+PREFIX aackg: <https://aackg.issea.cm/ressource/>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+SELECT ?ordre ?stade ?kc ?seuil
+WHERE {
+  aackg:mais voc:a_pour_stade ?st .
+  ?st rdfs:label ?stade ;
+      voc:ordre ?ordre ;
+      voc:coefficient_cultural ?kc ;
+      voc:seuil_satisfaction_hydrique ?seuil .
+}
+ORDER BY ?ordre

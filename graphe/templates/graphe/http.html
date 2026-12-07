@@ -1,0 +1,64 @@
+{% extends "graphe/base.html" %}
+{% load static %}
+{% block titre %}Démonstration HTTP, AACKG{% endblock %}
+{% block contenu %}
+<div class="demo-http">
+<h1>Le protocole HTTP en direct</h1>
+<p>Chaque fois que vous cliquez, le navigateur envoie une <strong>requête</strong> et le serveur renvoie une
+    <strong>réponse</strong>. Cette page affiche ce que Django a reçu.</p>
+
+<h2>1. Ce que le serveur a reçu</h2>
+<div class="defile"><table>
+    <tr><th>Méthode</th><td><code>{{ methode }}</code></td></tr>
+    <tr><th>Chemin</th><td><code>{{ chemin }}</code></td></tr>
+    <tr><th>Adresse complète</th><td><code>{{ chemin_complet }}</code></td></tr>
+    <tr><th>Paramètres GET</th><td>{% for k, v in get.items %}<code>{{ k }}</code> = {{ v }}{% if not forloop.last %} ; {% endif %}{% empty %}aucun{% endfor %}</td></tr>
+    <tr><th>Données POST</th><td>{% for k, v in post.items %}<code>{{ k }}</code> = {{ v }}{% if not forloop.last %} ; {% endif %}{% empty %}aucune{% endfor %}
+        {% if methode == "POST" %}(jeton CSRF reçu : {{ a_jeton_csrf|yesno:"oui,non" }}){% endif %}</td></tr>
+    <tr><th>Utilisateur</th><td>{{ utilisateur }}</td></tr>
+    <tr><th>Connexion sécurisée</th><td>{{ securise|yesno:"HTTPS,HTTP" }}</td></tr>
+    <tr><th>Cookies (noms)</th><td>{% for c in cookies %}<code>{{ c }}</code> {% empty %}aucun{% endfor %}</td></tr>
+    {% for k, v in entetes.items %}<tr><th>En-tête {{ k }}</th><td>{{ v|default:"(absent)" }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>2. Envoyer une requête GET</h2>
+<form method="get" class="recherche">
+    <label for="nom">Un paramètre</label>
+    <input id="nom" name="nom" value="{{ get.nom }}" placeholder="ex. Bafoussam">
+    <button class="bouton">Envoyer en GET</button>
+</form>
+<p>L'adresse change (<code>?nom=…</code>) : un GET ne doit jamais modifier de données.</p>
+
+<h2>3. Envoyer une requête POST</h2>
+<form method="post">
+    {% csrf_token %}
+    <label for="message">Message</label>
+    <input id="message" name="message" placeholder="ex. bonjour">
+    <button class="bouton">Envoyer en POST</button>
+</form>
+<p>Sans le jeton CSRF (<code>{% templatetag openblock %} csrf_token {% templatetag closeblock %}</code>), Django répond 403.</p>
+
+<h2>4. Les codes de statut</h2>
+<ul>
+    <li><a href="{% url 'graphe:http_code' 200 %}">200</a> : succès</li>
+    <li><a href="{% url 'graphe:http_code' 301 %}">301</a> : redirection permanente</li>
+    <li><a href="{% url 'graphe:http_code' 302 %}">302</a> : redirection temporaire (c'est ce que fait un POST réussi)</li>
+    <li><a href="{% url 'graphe:http_code' 403 %}">403</a> : interdit (connecté mais sans droit)</li>
+    <li><a href="{% url 'graphe:http_code' 404 %}">404</a> : introuvable</li>
+</ul>
+
+<h2>5. Une requête sans recharger la page (fetch)</h2>
+<form id="form-fetch" class="recherche">
+    <label for="url-fetch">Adresse</label>
+    <select id="url-fetch">
+        <option value="{% url 'graphe:api_stat' 'relations' %}">API JSON : statistique « faits par relation »</option>
+        <option value="{% url 'graphe:stat_fragment' %}?stat=types">Fragment HTML : entités par type</option>
+        <option value="{% url 'graphe:http_code' 404 %}">Une page qui répond 404</option>
+        <option value="{% url 'experiences:api_resume' %}">API protégée (302 si anonyme)</option>
+    </select>
+    <button class="bouton">Envoyer avec fetch</button>
+</form>
+<pre id="reponse-fetch" class="reponse-fetch">La réponse s'affichera ici.</pre>
+</div>
+<script src="{% static 'graphe/http_demo.js' %}"></script>
+{% endblock %}

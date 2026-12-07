@@ -1,0 +1,28 @@
+@prefix voc:  <https://aackg.issea.cm/vocabulaire/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- Classes
+voc:lieu    a rdfs:Class ; rdfs:label "Lieu"@fr .
+voc:site    a rdfs:Class ; rdfs:label "Site agricole"@fr ;       rdfs:subClassOf voc:lieu .
+voc:region  a rdfs:Class ; rdfs:label "Région"@fr ;              rdfs:subClassOf voc:lieu .
+voc:zone    a rdfs:Class ; rdfs:label "Zone agroécologique"@fr ; rdfs:subClassOf voc:lieu .
+voc:culture a rdfs:Class ; rdfs:label "Culture"@fr .
+voc:stade   a rdfs:Class ; rdfs:label "Stade phénologique"@fr .
+
+# ---- Relations entre entités : domaine = type du sujet, image = type de l'objet
+voc:situe_dans a rdf:Property ; rdfs:label "situé dans"@fr ;
+    rdfs:domain voc:site ;    rdfs:range voc:region .
+voc:situee_dans_zone a rdf:Property ; rdfs:label "située dans la zone"@fr ;
+    rdfs:domain voc:region ;  rdfs:range voc:zone .
+voc:culture_suivie a rdf:Property ; rdfs:label "culture suivie"@fr ;
+    rdfs:domain voc:site ;    rdfs:range voc:culture .
+voc:a_pour_stade a rdf:Property ; rdfs:label "a pour stade"@fr ;
+    rdfs:domain voc:culture ; rdfs:range voc:stade .
+
+# ---- Attributs numériques : l'image est un type de données, pas une classe
+voc:coefficient_cultural a rdf:Property ; rdfs:label "coefficient cultural"@fr ;
+    rdfs:domain voc:stade ; rdfs:range xsd:decimal .
+voc:seuil_satisfaction_hydrique a rdf:Property ; rdfs:label "seuil de satisfaction hydrique"@fr ;
+    rdfs:domain voc:stade ; rdfs:range xsd:decimal .

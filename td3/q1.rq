@@ -1,0 +1,8 @@
+PREFIX voc:   <https://aackg.issea.cm/vocabulaire/>
+PREFIX aackg: <https://aackg.issea.cm/ressource/>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+SELECT ?type (COUNT(?e) AS ?n)
+WHERE { ?e a ?type }
+GROUP BY ?type
+ORDER BY DESC(?n) ?type

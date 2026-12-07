@@ -1,0 +1,12 @@
+PREFIX voc:   <https://aackg.issea.cm/vocabulaire/>
+PREFIX aackg: <https://aackg.issea.cm/ressource/>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+SELECT ?zone (COUNT(?s) AS ?n)
+WHERE {
+  ?s a voc:site ; voc:situe_dans ?r .
+  ?r voc:situee_dans_zone ?z .
+  ?z rdfs:label ?zone .
+}
+GROUP BY ?zone
+ORDER BY DESC(?n) ?zone

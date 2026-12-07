@@ -1,0 +1,20 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Version {{ version.code }}, AACKG{% endblock %}
+{% block contenu %}
+<h1>Version {{ version.code }}</h1>
+<p>{% if version.gelee %}Version gelée.{% else %}Version ouverte.{% endif %}
+    Empreinte SHA-256 : <code>{{ version.empreinte }}</code></p>
+<p>
+    <a href="{% url 'graphe:faits' %}?v={{ version.code }}">Voir ses faits</a> ·
+    <a href="{% url 'graphe:accueil' %}?v={{ version.code }}">Statistiques et graphe</a> ·
+    <a href="{% url 'graphe:export_turtle' %}?v={{ version.code }}">Export Turtle</a> ·
+    <a href="{% url 'graphe:statistiques' %}?v={{ version.code }}">Statistiques simples</a>
+    {% if user.is_authenticated %}· <a href="{% url 'graphe:rapport' version.code %}">Rapport de validation</a>{% endif %}
+</p>
+<h2>Faits par relation</h2>
+<div class="defile"><table>
+    <tr><th>Relation</th><th>Faits</th></tr>
+    {% for r in par_relation %}<tr><td>{{ r.relation__code }}</td><td class="nombre">{{ r.n }}</td></tr>{% endfor %}
+</table></div>
+<p><a href="{% url 'graphe:versions' %}">← Toutes les versions</a></p>
+{% endblock %}

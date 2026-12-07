@@ -1,0 +1,37 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Faits, AACKG{% endblock %}
+{% block contenu %}
+<h1>Les faits du graphe</h1>
+<p>Un fait = une phrase (sujet, relation, objet). Filtres envoyés en GET : l'adresse reste partageable.</p>
+<form method="get" class="recherche">
+    <label for="v">Version</label>
+    <select id="v" name="v">
+        {% for x in versions %}<option value="{{ x.code }}" {% if x == version %}selected{% endif %}>{{ x.code }}</option>{% endfor %}
+    </select>
+    <label for="relation">Relation</label>
+    <select id="relation" name="relation">
+        <option value="">Toutes</option>
+        {% for r in relations %}<option value="{{ r.code }}" {% if r.code == relation %}selected{% endif %}>{{ r.code }}</option>{% endfor %}
+    </select>
+    <label for="q">Contient</label>
+    <input id="q" type="search" name="q" value="{{ q }}" placeholder="ex. Douala">
+    <button class="bouton">Filtrer</button>
+</form>
+<p>{% if page.paginator.count %}{{ page.start_index }} à {{ page.end_index }} sur {{ page.paginator.count }} fait(s){% else %}Aucun fait.{% endif %}</p>
+<div class="defile"><table>
+    <tr><th>Sujet</th><th>Relation</th><th>Objet / valeur</th><th>Source</th></tr>
+    {% for f in page %}
+    <tr>
+        <td><a href="{% url 'graphe:entite' f.sujet_id %}">{{ f.sujet.nom }}</a></td>
+        <td>{{ f.relation.code }}</td>
+        <td>{% if f.objet %}<a href="{% url 'graphe:entite' f.objet_id %}">{{ f.objet.nom }}</a>{% else %}{{ f.valeur }}{% endif %}</td>
+        <td>{{ f.source|default:"" }}</td>
+    </tr>
+    {% endfor %}
+</table></div>
+<p class="pages">
+    {% if page.has_previous %}<a href="?v={{ version.code|urlencode }}&relation={{ relation|urlencode }}&q={{ q|urlencode }}&page={{ page.previous_page_number }}">Précédente</a>{% endif %}
+    Page {{ page.number }} sur {{ page.paginator.num_pages }}
+    {% if page.has_next %}<a href="?v={{ version.code|urlencode }}&relation={{ relation|urlencode }}&q={{ q|urlencode }}&page={{ page.next_page_number }}">Suivante</a>{% endif %}
+</p>
+{% endblock %}

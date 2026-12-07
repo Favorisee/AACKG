@@ -1,0 +1,35 @@
+# ==========================================================================
+#  .gitignore — Projet AFB-GDC
+#  Ce fichier liste tout ce que Git doit IGNORER (ne pas suivre, ne jamais
+#  enregistrer dans l'historique). Tout ce qui n'est pas listé ici sera, lui,
+#  pris en compte par `git add`.
+# ==========================================================================
+
+# --- Secrets et configuration locale -------------------------------------
+# Le .env contient la SECRET_KEY, les identifiants de base de données, etc.
+# Il ne doit JAMAIS entrer dans l'historique Git.
+.env
+.env.*
+
+## --- Environnement virtuel Python ----------------------------------------
+.venv/
+venv/
+#env/
+
+#
+# --- Caches Python -------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+#
+## --- Base de données SQLite (donnée locale, pas du code) -----------------
+db.sqlite3
+db.sqlite3-shm
+db.sqlite3-wal
+*.sqlite3
+#data/
+#
+TD 3 entites, URI, ontologie, SPARQL et peuplement Django ISEL3.pdf
+TD3_correction.ipynb
+COURS_ET_PLAN_AACKG.md

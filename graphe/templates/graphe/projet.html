@@ -1,0 +1,41 @@
+{% extends "graphe/base.html" %}
+{% block titre %}Le projet, AACKG{% endblock %}
+{% block contenu %}
+<h1>Le projet GraphÉco / AACKG</h1>
+<p>Application Django qui stocke un graphe de connaissances (Atlas Agricole et Commercial du Cameroun),
+    le valide avec des règles, le publie, et mesure par expériences l'effet de ces règles sur la
+    prédiction de liens manquants.</p>
+
+<h2>Plan des pages, séance par séance</h2>
+<div class="defile"><table class="grille-pages">
+    <tr><th>Séance</th><th>Sujet</th><th>Page(s)</th><th>Accès</th></tr>
+    <tr><td>1–2</td><td>Projet, URL, vues, protocole HTTP</td>
+        <td><a href="{% url 'graphe:accueil' %}">Accueil</a>, <a href="{% url 'graphe:http' %}">Démonstration HTTP</a>, <a href="{% url 'graphe:projet' %}">Le projet</a></td><td>public</td></tr>
+    <tr><td>3</td><td>Modèles et base de données</td>
+        <td><a href="{% url 'graphe:faits' %}">Faits</a>, <a href="{% url 'graphe:versions' %}">Versions</a>, <a href="{% url 'graphe:orm' %}">Fiche ORM</a></td><td>public</td></tr>
+    <tr><td>4</td><td>Services, empreinte, statistiques</td>
+        <td><a href="{% url 'graphe:statistiques' %}">Statistiques</a>, accueil (15 statistiques + graphiques)</td><td>public</td></tr>
+    <tr><td>5</td><td>Liste, détail, 404, pagination, vues génériques</td>
+        <td><a href="{% url 'graphe:entites' %}">Entités</a>, fiche d'entité, <a href="{% url 'graphe:versions' %}">Versions (ListView / DetailView)</a></td><td>public</td></tr>
+    <tr><td>6</td><td>Formulaires, règles, validation</td>
+        <td><a href="{% url 'graphe:regles' %}">Règles</a> (créer, modifier, supprimer), rapport de validation</td><td>connexion + droits</td></tr>
+    <tr><td>7</td><td>Moteur d'expériences, file d'attente</td>
+        <td><a href="{% url 'experiences:liste' %}">Expériences</a> (liste filtrée, création, détail, lancement)</td><td>connexion + droits</td></tr>
+    <tr><td>8</td><td>Analyse, graphiques, conclusions</td>
+        <td><a href="{% url 'experiences:tableau' %}">Résultats</a>, <a href="{% url 'experiences:conclusions' %}">Conclusions</a></td><td>connexion</td></tr>
+    <tr><td>9</td><td>Comptes, rôles, permissions</td>
+        <td><a href="{% url 'login' %}">Connexion</a>, changement de mot de passe, 403</td><td>—</td></tr>
+    <tr><td>10</td><td>Déploiement, publication</td>
+        <td><a href="{% url 'graphe:export_turtle' %}">Export Turtle</a>, <a href="{% url 'graphe:export_shacl' %}">Règles SHACL</a>, fichiers <code>deploy/</code></td><td>public</td></tr>
+</table></div>
+
+<h2>Échanges page ↔ serveur</h2>
+<div class="defile"><table class="grille-pages">
+    <tr><th>Mécanisme</th><th>Où</th><th>Ce qui circule</th></tr>
+    <tr><td>GET avec paramètres</td><td>Entités, Faits, Accueil</td><td><code>?q=…&amp;type=…&amp;page=…</code></td></tr>
+    <tr><td>POST + jeton CSRF</td><td>Règles, Expériences, Démonstration HTTP, Déconnexion</td><td>données du formulaire ; le serveur répond par une redirection (POST → 302 → GET)</td></tr>
+    <tr><td>fetch (AJAX) → fragment HTML</td><td>Accueil : choix de la statistique</td><td><code>/stats/fragment/?stat=…</code> renvoie un morceau de page</td></tr>
+    <tr><td>API JSON</td><td><code>/api/graphe/</code>, <code>/api/stats/&lt;code&gt;/</code>, <code>/experiences/api/resume/</code></td><td>données brutes</td></tr>
+    <tr><td>Téléchargements</td><td>CSV, Turtle, SHACL, PNG/SVG</td><td>fichier avec <code>Content-Disposition</code> (CSV, Turtle) ou créé par le navigateur (images)</td></tr>
+</table></div>
+{% endblock %}

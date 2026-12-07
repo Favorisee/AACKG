@@ -1,0 +1,423 @@
+sujet,type_sujet,relation,objet,type_objet,source,fictif
+Adamaoua,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Ngaoundéré,ville,situee_dans,Adamaoua,region,Découpage administratif du Cameroun,0
+Meiganga,ville,situee_dans,Adamaoua,region,Découpage administratif du Cameroun,0
+Tibati,ville,situee_dans,Adamaoua,region,Découpage administratif du Cameroun,0
+Tignère,ville,situee_dans,Adamaoua,region,Découpage administratif du Cameroun,0
+Banyo,ville,situee_dans,Adamaoua,region,Découpage administratif du Cameroun,0
+Ngaoundal,ville,situee_dans,Adamaoua,region,Découpage administratif du Cameroun,0
+Ngaoundéré,ville,voisine_de,Meiganga,ville,Construit pour le cours,1
+Meiganga,ville,voisine_de,Tibati,ville,Construit pour le cours,1
+Tibati,ville,voisine_de,Tignère,ville,Construit pour le cours,1
+Tignère,ville,voisine_de,Banyo,ville,Construit pour le cours,1
+Banyo,ville,voisine_de,Ngaoundal,ville,Construit pour le cours,1
+Centre,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Yaoundé,ville,situee_dans,Centre,region,Découpage administratif du Cameroun,0
+Mbalmayo,ville,situee_dans,Centre,region,Découpage administratif du Cameroun,0
+Obala,ville,situee_dans,Centre,region,Découpage administratif du Cameroun,0
+Bafia,ville,situee_dans,Centre,region,Découpage administratif du Cameroun,0
+Eséka,ville,situee_dans,Centre,region,Découpage administratif du Cameroun,0
+Nanga-Eboko,ville,situee_dans,Centre,region,Découpage administratif du Cameroun,0
+Yaoundé,ville,voisine_de,Mbalmayo,ville,Construit pour le cours,1
+Mbalmayo,ville,voisine_de,Obala,ville,Construit pour le cours,1
+Obala,ville,voisine_de,Bafia,ville,Construit pour le cours,1
+Bafia,ville,voisine_de,Eséka,ville,Construit pour le cours,1
+Eséka,ville,voisine_de,Nanga-Eboko,ville,Construit pour le cours,1
+Est,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Bertoua,ville,situee_dans,Est,region,Découpage administratif du Cameroun,0
+Batouri,ville,situee_dans,Est,region,Découpage administratif du Cameroun,0
+Abong-Mbang,ville,situee_dans,Est,region,Découpage administratif du Cameroun,0
+Yokadouma,ville,situee_dans,Est,region,Découpage administratif du Cameroun,0
+Bélabo,ville,situee_dans,Est,region,Découpage administratif du Cameroun,0
+Garoua-Boulaï,ville,situee_dans,Est,region,Découpage administratif du Cameroun,0
+Bertoua,ville,voisine_de,Batouri,ville,Construit pour le cours,1
+Batouri,ville,voisine_de,Abong-Mbang,ville,Construit pour le cours,1
+Abong-Mbang,ville,voisine_de,Yokadouma,ville,Construit pour le cours,1
+Yokadouma,ville,voisine_de,Bélabo,ville,Construit pour le cours,1
+Bélabo,ville,voisine_de,Garoua-Boulaï,ville,Construit pour le cours,1
+Extrême-Nord,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Maroua,ville,situee_dans,Extrême-Nord,region,Découpage administratif du Cameroun,0
+Kousséri,ville,situee_dans,Extrême-Nord,region,Découpage administratif du Cameroun,0
+Mokolo,ville,situee_dans,Extrême-Nord,region,Découpage administratif du Cameroun,0
+Yagoua,ville,situee_dans,Extrême-Nord,region,Découpage administratif du Cameroun,0
+Kaélé,ville,situee_dans,Extrême-Nord,region,Découpage administratif du Cameroun,0
+Mora,ville,situee_dans,Extrême-Nord,region,Découpage administratif du Cameroun,0
+Maroua,ville,voisine_de,Kousséri,ville,Construit pour le cours,1
+Kousséri,ville,voisine_de,Mokolo,ville,Construit pour le cours,1
+Mokolo,ville,voisine_de,Yagoua,ville,Construit pour le cours,1
+Yagoua,ville,voisine_de,Kaélé,ville,Construit pour le cours,1
+Kaélé,ville,voisine_de,Mora,ville,Construit pour le cours,1
+Littoral,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Douala,ville,situee_dans,Littoral,region,Découpage administratif du Cameroun,0
+Nkongsamba,ville,situee_dans,Littoral,region,Découpage administratif du Cameroun,0
+Edéa,ville,situee_dans,Littoral,region,Découpage administratif du Cameroun,0
+Loum,ville,situee_dans,Littoral,region,Découpage administratif du Cameroun,0
+Mbanga,ville,situee_dans,Littoral,region,Découpage administratif du Cameroun,0
+Yabassi,ville,situee_dans,Littoral,region,Découpage administratif du Cameroun,0
+Douala,ville,voisine_de,Nkongsamba,ville,Construit pour le cours,1
+Nkongsamba,ville,voisine_de,Edéa,ville,Construit pour le cours,1
+Edéa,ville,voisine_de,Loum,ville,Construit pour le cours,1
+Loum,ville,voisine_de,Mbanga,ville,Construit pour le cours,1
+Mbanga,ville,voisine_de,Yabassi,ville,Construit pour le cours,1
+Nord,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Garoua,ville,situee_dans,Nord,region,Découpage administratif du Cameroun,0
+Guider,ville,situee_dans,Nord,region,Découpage administratif du Cameroun,0
+Poli,ville,situee_dans,Nord,region,Découpage administratif du Cameroun,0
+Tcholliré,ville,situee_dans,Nord,region,Découpage administratif du Cameroun,0
+Pitoa,ville,situee_dans,Nord,region,Découpage administratif du Cameroun,0
+Figuil,ville,situee_dans,Nord,region,Découpage administratif du Cameroun,0
+Garoua,ville,voisine_de,Guider,ville,Construit pour le cours,1
+Guider,ville,voisine_de,Poli,ville,Construit pour le cours,1
+Poli,ville,voisine_de,Tcholliré,ville,Construit pour le cours,1
+Tcholliré,ville,voisine_de,Pitoa,ville,Construit pour le cours,1
+Pitoa,ville,voisine_de,Figuil,ville,Construit pour le cours,1
+Nord-Ouest,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Bamenda,ville,situee_dans,Nord-Ouest,region,Découpage administratif du Cameroun,0
+Kumbo,ville,situee_dans,Nord-Ouest,region,Découpage administratif du Cameroun,0
+Wum,ville,situee_dans,Nord-Ouest,region,Découpage administratif du Cameroun,0
+Ndop,ville,situee_dans,Nord-Ouest,region,Découpage administratif du Cameroun,0
+Nkambé,ville,situee_dans,Nord-Ouest,region,Découpage administratif du Cameroun,0
+Mbengwi,ville,situee_dans,Nord-Ouest,region,Découpage administratif du Cameroun,0
+Bamenda,ville,voisine_de,Kumbo,ville,Construit pour le cours,1
+Kumbo,ville,voisine_de,Wum,ville,Construit pour le cours,1
+Wum,ville,voisine_de,Ndop,ville,Construit pour le cours,1
+Ndop,ville,voisine_de,Nkambé,ville,Construit pour le cours,1
+Nkambé,ville,voisine_de,Mbengwi,ville,Construit pour le cours,1
+Ouest,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Bafoussam,ville,situee_dans,Ouest,region,Découpage administratif du Cameroun,0
+Dschang,ville,situee_dans,Ouest,region,Découpage administratif du Cameroun,0
+Mbouda,ville,situee_dans,Ouest,region,Découpage administratif du Cameroun,0
+Foumban,ville,situee_dans,Ouest,region,Découpage administratif du Cameroun,0
+Bangangté,ville,situee_dans,Ouest,region,Découpage administratif du Cameroun,0
+Bafang,ville,situee_dans,Ouest,region,Découpage administratif du Cameroun,0
+Bafoussam,ville,voisine_de,Dschang,ville,Construit pour le cours,1
+Dschang,ville,voisine_de,Mbouda,ville,Construit pour le cours,1
+Mbouda,ville,voisine_de,Foumban,ville,Construit pour le cours,1
+Foumban,ville,voisine_de,Bangangté,ville,Construit pour le cours,1
+Bangangté,ville,voisine_de,Bafang,ville,Construit pour le cours,1
+Sud,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Ebolowa,ville,situee_dans,Sud,region,Découpage administratif du Cameroun,0
+Kribi,ville,situee_dans,Sud,region,Découpage administratif du Cameroun,0
+Sangmélima,ville,situee_dans,Sud,region,Découpage administratif du Cameroun,0
+Ambam,ville,situee_dans,Sud,region,Découpage administratif du Cameroun,0
+Lolodorf,ville,situee_dans,Sud,region,Découpage administratif du Cameroun,0
+Campo,ville,situee_dans,Sud,region,Découpage administratif du Cameroun,0
+Ebolowa,ville,voisine_de,Kribi,ville,Construit pour le cours,1
+Kribi,ville,voisine_de,Sangmélima,ville,Construit pour le cours,1
+Sangmélima,ville,voisine_de,Ambam,ville,Construit pour le cours,1
+Ambam,ville,voisine_de,Lolodorf,ville,Construit pour le cours,1
+Lolodorf,ville,voisine_de,Campo,ville,Construit pour le cours,1
+Sud-Ouest,region,region_de,Cameroun,pays,Découpage administratif du Cameroun,0
+Buea,ville,situee_dans,Sud-Ouest,region,Découpage administratif du Cameroun,0
+Limbé,ville,situee_dans,Sud-Ouest,region,Découpage administratif du Cameroun,0
+Kumba,ville,situee_dans,Sud-Ouest,region,Découpage administratif du Cameroun,0
+Mamfé,ville,situee_dans,Sud-Ouest,region,Découpage administratif du Cameroun,0
+Tiko,ville,situee_dans,Sud-Ouest,region,Découpage administratif du Cameroun,0
+Mundemba,ville,situee_dans,Sud-Ouest,region,Découpage administratif du Cameroun,0
+Buea,ville,voisine_de,Limbé,ville,Construit pour le cours,1
+Limbé,ville,voisine_de,Kumba,ville,Construit pour le cours,1
+Kumba,ville,voisine_de,Mamfé,ville,Construit pour le cours,1
+Mamfé,ville,voisine_de,Tiko,ville,Construit pour le cours,1
+Tiko,ville,voisine_de,Mundemba,ville,Construit pour le cours,1
+Douala,ville,voisine_de,Tiko,ville,Construit pour le cours,1
+Edéa,ville,voisine_de,Eséka,ville,Construit pour le cours,1
+Mbouda,ville,voisine_de,Bamenda,ville,Construit pour le cours,1
+Kumba,ville,voisine_de,Loum,ville,Construit pour le cours,1
+Ebolowa,ville,voisine_de,Mbalmayo,ville,Construit pour le cours,1
+Bertoua,ville,voisine_de,Nanga-Eboko,ville,Construit pour le cours,1
+Garoua,ville,voisine_de,Ngaoundéré,ville,Construit pour le cours,1
+Foumban,ville,voisine_de,Bafia,ville,Construit pour le cours,1
+Maroua,ville,voisine_de,Guider,ville,Construit pour le cours,1
+Kribi,ville,voisine_de,Edéa,ville,Construit pour le cours,1
+Manioc,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Plantain,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Maïs,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Macabo,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Igname,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Haricot,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Arachide,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Sorgho,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Mil,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Riz,produit,appartient_a,Filière vivrière,filiere,Nomenclature du cours,0
+Tomate,produit,appartient_a,Filière maraîchère,filiere,Nomenclature du cours,0
+Oignon,produit,appartient_a,Filière maraîchère,filiere,Nomenclature du cours,0
+Piment,produit,appartient_a,Filière maraîchère,filiere,Nomenclature du cours,0
+Pomme de terre,produit,appartient_a,Filière maraîchère,filiere,Nomenclature du cours,0
+Cacao,produit,appartient_a,Filière rente,filiere,Nomenclature du cours,0
+Café arabica,produit,appartient_a,Filière rente,filiere,Nomenclature du cours,0
+Café robusta,produit,appartient_a,Filière rente,filiere,Nomenclature du cours,0
+Coton,produit,appartient_a,Filière rente,filiere,Nomenclature du cours,0
+Huile de palme,produit,appartient_a,Filière rente,filiere,Nomenclature du cours,0
+Banane d'exportation,produit,appartient_a,Filière rente,filiere,Nomenclature du cours,0
+Adamaoua,region,produit_principal,Maïs,produit,Monographies agricoles (simplifié),0
+Adamaoua,region,produit_principal,Igname,produit,Monographies agricoles (simplifié),0
+Adamaoua,region,produit_principal,Arachide,produit,Monographies agricoles (simplifié),0
+Centre,region,produit_principal,Cacao,produit,Monographies agricoles (simplifié),0
+Centre,region,produit_principal,Manioc,produit,Monographies agricoles (simplifié),0
+Centre,region,produit_principal,Plantain,produit,Monographies agricoles (simplifié),0
+Est,region,produit_principal,Cacao,produit,Monographies agricoles (simplifié),0
+Est,region,produit_principal,Manioc,produit,Monographies agricoles (simplifié),0
+Est,region,produit_principal,Arachide,produit,Monographies agricoles (simplifié),0
+Extrême-Nord,region,produit_principal,Sorgho,produit,Monographies agricoles (simplifié),0
+Extrême-Nord,region,produit_principal,Mil,produit,Monographies agricoles (simplifié),0
+Extrême-Nord,region,produit_principal,Oignon,produit,Monographies agricoles (simplifié),0
+Extrême-Nord,region,produit_principal,Coton,produit,Monographies agricoles (simplifié),0
+Littoral,region,produit_principal,Banane d'exportation,produit,Monographies agricoles (simplifié),0
+Littoral,region,produit_principal,Huile de palme,produit,Monographies agricoles (simplifié),0
+Littoral,region,produit_principal,Café robusta,produit,Monographies agricoles (simplifié),0
+Nord,region,produit_principal,Coton,produit,Monographies agricoles (simplifié),0
+Nord,region,produit_principal,Maïs,produit,Monographies agricoles (simplifié),0
+Nord,region,produit_principal,Riz,produit,Monographies agricoles (simplifié),0
+Nord-Ouest,region,produit_principal,Café arabica,produit,Monographies agricoles (simplifié),0
+Nord-Ouest,region,produit_principal,Maïs,produit,Monographies agricoles (simplifié),0
+Nord-Ouest,region,produit_principal,Haricot,produit,Monographies agricoles (simplifié),0
+Ouest,region,produit_principal,Pomme de terre,produit,Monographies agricoles (simplifié),0
+Ouest,region,produit_principal,Café arabica,produit,Monographies agricoles (simplifié),0
+Ouest,region,produit_principal,Haricot,produit,Monographies agricoles (simplifié),0
+Ouest,region,produit_principal,Maïs,produit,Monographies agricoles (simplifié),0
+Sud,region,produit_principal,Cacao,produit,Monographies agricoles (simplifié),0
+Sud,region,produit_principal,Manioc,produit,Monographies agricoles (simplifié),0
+Sud,region,produit_principal,Huile de palme,produit,Monographies agricoles (simplifié),0
+Sud-Ouest,region,produit_principal,Cacao,produit,Monographies agricoles (simplifié),0
+Sud-Ouest,region,produit_principal,Huile de palme,produit,Monographies agricoles (simplifié),0
+Sud-Ouest,region,produit_principal,Banane d'exportation,produit,Monographies agricoles (simplifié),0
+Marché central de Ngaoundéré,marche,se_tient_a,Ngaoundéré,ville,Construit pour le cours,1
+Marché central de Ngaoundéré,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Ngaoundéré,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché central de Ngaoundéré,marche,vend,Igname,produit,Construit pour le cours,1
+Marché central de Ngaoundéré,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Meiganga,marche,se_tient_a,Meiganga,ville,Construit pour le cours,1
+Marché central de Meiganga,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché central de Meiganga,marche,vend,Coton,produit,Construit pour le cours,1
+Marché central de Meiganga,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Meiganga,marche,vend,Sorgho,produit,Construit pour le cours,1
+Marché central de Tibati,marche,se_tient_a,Tibati,ville,Construit pour le cours,1
+Marché central de Tibati,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché central de Tibati,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Tibati,marche,vend,Huile de palme,produit,Construit pour le cours,1
+Marché central de Tibati,marche,vend,Igname,produit,Construit pour le cours,1
+Marché central de Tignère,marche,se_tient_a,Tignère,ville,Construit pour le cours,1
+Marché central de Tignère,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché central de Tignère,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Tignère,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central d'Yaoundé,marche,se_tient_a,Yaoundé,ville,Construit pour le cours,1
+Marché central d'Yaoundé,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central d'Yaoundé,marche,vend,Macabo,produit,Construit pour le cours,1
+Marché central d'Yaoundé,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché du quartier d'Yaoundé,marche,se_tient_a,Yaoundé,ville,Construit pour le cours,1
+Marché du quartier d'Yaoundé,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché du quartier d'Yaoundé,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché du quartier d'Yaoundé,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché du quartier d'Yaoundé,marche,vend,Tomate,produit,Construit pour le cours,1
+Marché central de Mbalmayo,marche,se_tient_a,Mbalmayo,ville,Construit pour le cours,1
+Marché central de Mbalmayo,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Mbalmayo,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central de Mbalmayo,marche,vend,Oignon,produit,Construit pour le cours,1
+Marché central de Mbalmayo,marche,vend,Plantain,produit,Construit pour le cours,1
+Marché central d'Obala,marche,se_tient_a,Obala,ville,Construit pour le cours,1
+Marché central d'Obala,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central d'Obala,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central d'Obala,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central d'Obala,marche,vend,Tomate,produit,Construit pour le cours,1
+Marché central de Bafia,marche,se_tient_a,Bafia,ville,Construit pour le cours,1
+Marché central de Bafia,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Bafia,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central de Bafia,marche,vend,Plantain,produit,Construit pour le cours,1
+Marché central de Bafia,marche,vend,Riz,produit,Construit pour le cours,1
+Marché central de Bertoua,marche,se_tient_a,Bertoua,ville,Construit pour le cours,1
+Marché central de Bertoua,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Bertoua,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central de Bertoua,marche,vend,Oignon,produit,Construit pour le cours,1
+Marché central de Batouri,marche,se_tient_a,Batouri,ville,Construit pour le cours,1
+Marché central de Batouri,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché central de Batouri,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central de Batouri,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Batouri,marche,vend,Pomme de terre,produit,Construit pour le cours,1
+Marché central d'Abong-Mbang,marche,se_tient_a,Abong-Mbang,ville,Construit pour le cours,1
+Marché central d'Abong-Mbang,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché central d'Abong-Mbang,marche,vend,Macabo,produit,Construit pour le cours,1
+Marché central d'Abong-Mbang,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central d'Abong-Mbang,marche,vend,Pomme de terre,produit,Construit pour le cours,1
+Marché central d'Yokadouma,marche,se_tient_a,Yokadouma,ville,Construit pour le cours,1
+Marché central d'Yokadouma,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché central d'Yokadouma,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché central d'Yokadouma,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central d'Yokadouma,marche,vend,Piment,produit,Construit pour le cours,1
+Marché central de Maroua,marche,se_tient_a,Maroua,ville,Construit pour le cours,1
+Marché central de Maroua,marche,vend,Café arabica,produit,Construit pour le cours,1
+Marché central de Maroua,marche,vend,Huile de palme,produit,Construit pour le cours,1
+Marché central de Maroua,marche,vend,Mil,produit,Construit pour le cours,1
+Marché central de Maroua,marche,vend,Oignon,produit,Construit pour le cours,1
+Marché central de Kousséri,marche,se_tient_a,Kousséri,ville,Construit pour le cours,1
+Marché central de Kousséri,marche,vend,Igname,produit,Construit pour le cours,1
+Marché central de Kousséri,marche,vend,Oignon,produit,Construit pour le cours,1
+Marché central de Kousséri,marche,vend,Sorgho,produit,Construit pour le cours,1
+Marché central de Mokolo,marche,se_tient_a,Mokolo,ville,Construit pour le cours,1
+Marché central de Mokolo,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché central de Mokolo,marche,vend,Macabo,produit,Construit pour le cours,1
+Marché central de Mokolo,marche,vend,Oignon,produit,Construit pour le cours,1
+Marché central de Mokolo,marche,vend,Sorgho,produit,Construit pour le cours,1
+Marché central d'Yagoua,marche,se_tient_a,Yagoua,ville,Construit pour le cours,1
+Marché central d'Yagoua,marche,vend,Café arabica,produit,Construit pour le cours,1
+Marché central d'Yagoua,marche,vend,Coton,produit,Construit pour le cours,1
+Marché central d'Yagoua,marche,vend,Igname,produit,Construit pour le cours,1
+Marché central d'Yagoua,marche,vend,Mil,produit,Construit pour le cours,1
+Marché central de Douala,marche,se_tient_a,Douala,ville,Construit pour le cours,1
+Marché central de Douala,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Douala,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Douala,marche,vend,Café arabica,produit,Construit pour le cours,1
+Marché central de Douala,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché du quartier de Douala,marche,se_tient_a,Douala,ville,Construit pour le cours,1
+Marché du quartier de Douala,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché du quartier de Douala,marche,vend,Coton,produit,Construit pour le cours,1
+Marché du quartier de Douala,marche,vend,Huile de palme,produit,Construit pour le cours,1
+Marché du quartier de Douala,marche,vend,Piment,produit,Construit pour le cours,1
+Marché central de Nkongsamba,marche,se_tient_a,Nkongsamba,ville,Construit pour le cours,1
+Marché central de Nkongsamba,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché central de Nkongsamba,marche,vend,Coton,produit,Construit pour le cours,1
+Marché central de Nkongsamba,marche,vend,Huile de palme,produit,Construit pour le cours,1
+Marché central d'Edéa,marche,se_tient_a,Edéa,ville,Construit pour le cours,1
+Marché central d'Edéa,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché central d'Edéa,marche,vend,Huile de palme,produit,Construit pour le cours,1
+Marché central d'Edéa,marche,vend,Piment,produit,Construit pour le cours,1
+Marché central d'Edéa,marche,vend,Pomme de terre,produit,Construit pour le cours,1
+Marché central de Loum,marche,se_tient_a,Loum,ville,Construit pour le cours,1
+Marché central de Loum,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Loum,marche,vend,Huile de palme,produit,Construit pour le cours,1
+Marché central de Loum,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central de Loum,marche,vend,Mil,produit,Construit pour le cours,1
+Marché central de Garoua,marche,se_tient_a,Garoua,ville,Construit pour le cours,1
+Marché central de Garoua,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Garoua,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Garoua,marche,vend,Coton,produit,Construit pour le cours,1
+Marché central de Garoua,marche,vend,Riz,produit,Construit pour le cours,1
+Marché du quartier de Garoua,marche,se_tient_a,Garoua,ville,Construit pour le cours,1
+Marché du quartier de Garoua,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché du quartier de Garoua,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché du quartier de Garoua,marche,vend,Oignon,produit,Construit pour le cours,1
+Marché du quartier de Garoua,marche,vend,Riz,produit,Construit pour le cours,1
+Marché central de Guider,marche,se_tient_a,Guider,ville,Construit pour le cours,1
+Marché central de Guider,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Guider,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché central de Guider,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Guider,marche,vend,Riz,produit,Construit pour le cours,1
+Marché central de Poli,marche,se_tient_a,Poli,ville,Construit pour le cours,1
+Marché central de Poli,marche,vend,Coton,produit,Construit pour le cours,1
+Marché central de Poli,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Poli,marche,vend,Plantain,produit,Construit pour le cours,1
+Marché central de Poli,marche,vend,Riz,produit,Construit pour le cours,1
+Marché central de Tcholliré,marche,se_tient_a,Tcholliré,ville,Construit pour le cours,1
+Marché central de Tcholliré,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Tcholliré,marche,vend,Macabo,produit,Construit pour le cours,1
+Marché central de Tcholliré,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Tcholliré,marche,vend,Riz,produit,Construit pour le cours,1
+Marché central de Bamenda,marche,se_tient_a,Bamenda,ville,Construit pour le cours,1
+Marché central de Bamenda,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Bamenda,marche,vend,Haricot,produit,Construit pour le cours,1
+Marché central de Bamenda,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Kumbo,marche,se_tient_a,Kumbo,ville,Construit pour le cours,1
+Marché central de Kumbo,marche,vend,Haricot,produit,Construit pour le cours,1
+Marché central de Kumbo,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Kumbo,marche,vend,Mil,produit,Construit pour le cours,1
+Marché central de Wum,marche,se_tient_a,Wum,ville,Construit pour le cours,1
+Marché central de Wum,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché central de Wum,marche,vend,Haricot,produit,Construit pour le cours,1
+Marché central de Wum,marche,vend,Macabo,produit,Construit pour le cours,1
+Marché central de Wum,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Ndop,marche,se_tient_a,Ndop,ville,Construit pour le cours,1
+Marché central de Ndop,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Ndop,marche,vend,Haricot,produit,Construit pour le cours,1
+Marché central de Ndop,marche,vend,Igname,produit,Construit pour le cours,1
+Marché central de Ndop,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Bafoussam,marche,se_tient_a,Bafoussam,ville,Construit pour le cours,1
+Marché central de Bafoussam,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Bafoussam,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central de Bafoussam,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Bafoussam,marche,vend,Pomme de terre,produit,Construit pour le cours,1
+Marché du quartier de Bafoussam,marche,se_tient_a,Bafoussam,ville,Construit pour le cours,1
+Marché du quartier de Bafoussam,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché du quartier de Bafoussam,marche,vend,Haricot,produit,Construit pour le cours,1
+Marché du quartier de Bafoussam,marche,vend,Pomme de terre,produit,Construit pour le cours,1
+Marché du quartier de Bafoussam,marche,vend,Sorgho,produit,Construit pour le cours,1
+Marché central de Dschang,marche,se_tient_a,Dschang,ville,Construit pour le cours,1
+Marché central de Dschang,marche,vend,Coton,produit,Construit pour le cours,1
+Marché central de Dschang,marche,vend,Haricot,produit,Construit pour le cours,1
+Marché central de Dschang,marche,vend,Plantain,produit,Construit pour le cours,1
+Marché central de Dschang,marche,vend,Pomme de terre,produit,Construit pour le cours,1
+Marché central de Mbouda,marche,se_tient_a,Mbouda,ville,Construit pour le cours,1
+Marché central de Mbouda,marche,vend,Haricot,produit,Construit pour le cours,1
+Marché central de Mbouda,marche,vend,Igname,produit,Construit pour le cours,1
+Marché central de Mbouda,marche,vend,Maïs,produit,Construit pour le cours,1
+Marché central de Mbouda,marche,vend,Oignon,produit,Construit pour le cours,1
+Marché central de Foumban,marche,se_tient_a,Foumban,ville,Construit pour le cours,1
+Marché central de Foumban,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Foumban,marche,vend,Café arabica,produit,Construit pour le cours,1
+Marché central de Foumban,marche,vend,Huile de palme,produit,Construit pour le cours,1
+Marché central de Foumban,marche,vend,Pomme de terre,produit,Construit pour le cours,1
+Marché central d'Ebolowa,marche,se_tient_a,Ebolowa,ville,Construit pour le cours,1
+Marché central d'Ebolowa,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central d'Ebolowa,marche,vend,Coton,produit,Construit pour le cours,1
+Marché central d'Ebolowa,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central d'Ebolowa,marche,vend,Sorgho,produit,Construit pour le cours,1
+Marché central de Kribi,marche,se_tient_a,Kribi,ville,Construit pour le cours,1
+Marché central de Kribi,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Kribi,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Kribi,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché central de Kribi,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central de Sangmélima,marche,se_tient_a,Sangmélima,ville,Construit pour le cours,1
+Marché central de Sangmélima,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Sangmélima,marche,vend,Haricot,produit,Construit pour le cours,1
+Marché central de Sangmélima,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central de Sangmélima,marche,vend,Pomme de terre,produit,Construit pour le cours,1
+Marché central d'Ambam,marche,se_tient_a,Ambam,ville,Construit pour le cours,1
+Marché central d'Ambam,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central d'Ambam,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché central d'Ambam,marche,vend,Manioc,produit,Construit pour le cours,1
+Marché central d'Ambam,marche,vend,Pomme de terre,produit,Construit pour le cours,1
+Marché central de Buea,marche,se_tient_a,Buea,ville,Construit pour le cours,1
+Marché central de Buea,marche,vend,Arachide,produit,Construit pour le cours,1
+Marché central de Buea,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Buea,marche,vend,Café robusta,produit,Construit pour le cours,1
+Marché central de Buea,marche,vend,Huile de palme,produit,Construit pour le cours,1
+Marché central de Limbé,marche,se_tient_a,Limbé,ville,Construit pour le cours,1
+Marché central de Limbé,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Limbé,marche,vend,Huile de palme,produit,Construit pour le cours,1
+Marché central de Limbé,marche,vend,Macabo,produit,Construit pour le cours,1
+Marché central de Limbé,marche,vend,Piment,produit,Construit pour le cours,1
+Marché central de Kumba,marche,se_tient_a,Kumba,ville,Construit pour le cours,1
+Marché central de Kumba,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Kumba,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Kumba,marche,vend,Oignon,produit,Construit pour le cours,1
+Marché central de Mamfé,marche,se_tient_a,Mamfé,ville,Construit pour le cours,1
+Marché central de Mamfé,marche,vend,Banane d'exportation,produit,Construit pour le cours,1
+Marché central de Mamfé,marche,vend,Cacao,produit,Construit pour le cours,1
+Marché central de Mamfé,marche,vend,Café arabica,produit,Construit pour le cours,1
+Marché central de Mamfé,marche,vend,Café robusta,produit,Construit pour le cours,1
+Cameroun,pays,membre_de,CEMAC,organisation,Traité de la CEMAC,0
+Gabon,pays,membre_de,CEMAC,organisation,Traité de la CEMAC,0
+Libreville,ville,capitale_de,Gabon,pays,Données publiques,0
+Congo,pays,membre_de,CEMAC,organisation,Traité de la CEMAC,0
+Brazzaville,ville,capitale_de,Congo,pays,Données publiques,0
+Tchad,pays,membre_de,CEMAC,organisation,Traité de la CEMAC,0
+N'Djamena,ville,capitale_de,Tchad,pays,Données publiques,0
+République centrafricaine,pays,membre_de,CEMAC,organisation,Traité de la CEMAC,0
+Bangui,ville,capitale_de,République centrafricaine,pays,Données publiques,0
+Guinée équatoriale,pays,membre_de,CEMAC,organisation,Traité de la CEMAC,0
+Malabo,ville,capitale_de,Guinée équatoriale,pays,Données publiques,0
+Yaoundé,ville,capitale_de,Cameroun,pays,Données publiques,0
+INS,institution,siege_a,Yaoundé,ville,Données publiques,0
+ISSEA,institution,siege_a,Yaoundé,ville,Données publiques,0
+BEAC,institution,siege_a,Yaoundé,ville,Données publiques,0
+MINADER,institution,siege_a,Yaoundé,ville,Données publiques,0
+Port autonome de Douala,institution,siege_a,Douala,ville,Données publiques,0
+Université de Dschang,institution,siege_a,Dschang,ville,Données publiques,0
+ECAM 5,enquete,realisee_par,INS,institution,Données publiques,0
+ECAM 5,enquete,couvre,Cameroun,pays,Données publiques,0
+EESI 3,enquete,realisee_par,INS,institution,Données publiques,0
+EESI 3,enquete,couvre,Cameroun,pays,Données publiques,0
+RGPH 3,enquete,realisee_par,INS,institution,Données publiques,0
+RGPH 3,enquete,couvre,Cameroun,pays,Données publiques,0
+EDS 5,enquete,realisee_par,INS,institution,Données publiques,0
+EDS 5,enquete,couvre,Cameroun,pays,Données publiques,0
+Recensement agricole,enquete,realisee_par,MINADER,institution,Données publiques,0
+Recensement agricole,enquete,couvre,Cameroun,pays,Données publiques,0

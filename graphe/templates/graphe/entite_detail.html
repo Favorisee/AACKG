@@ -1,0 +1,25 @@
+{% extends "graphe/base.html" %}
+{% block titre %}{{ e.nom }}, AACKG{% endblock %}
+{% block contenu %}
+{# {{ e.nom }} est échappé automatiquement (protection XSS) : jamais |safe #}
+<h1>{{ e.nom }} <small>{{ e.type }}{% if e.fictive %}, fictive{% endif %}</small></h1>
+{% if e.uri %}<p>Identifiant externe : <a href="{{ e.uri }}">{{ e.uri }}</a></p>{% endif %}
+
+<h2>Faits sortants ({{ e.nom }} est le sujet)</h2>
+<ul>
+    {% for f in sortants %}
+    <li>{{ f.relation }}
+        {% if f.objet %}<a href="{% url 'graphe:entite' f.objet.pk %}">{{ f.objet }}</a>
+        <small>({{ f.objet.type }})</small>{% else %}« {{ f.valeur }} »{% endif %}</li>
+    {% empty %}<li>Aucun.</li>{% endfor %}
+</ul>
+
+<h2>Faits entrants ({{ e.nom }} est l'objet)</h2>
+<ul>
+    {% for f in entrants %}
+    <li><a href="{% url 'graphe:entite' f.sujet.pk %}">{{ f.sujet }}</a>
+        <small>({{ f.sujet.type }})</small> {{ f.relation }}</li>
+    {% empty %}<li>Aucun.</li>{% endfor %}
+</ul>
+<p><a href="{% url 'graphe:entites' %}">← Retour à la liste</a></p>
+{% endblock %}
